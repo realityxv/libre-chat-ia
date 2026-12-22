@@ -1142,7 +1142,7 @@ dialog{margin:auto;max-height:calc(var(--app-height,100dvh) - 24px);overflow:aut
 </div>
 </main><footer class="foot" id="privacyFoot">Tus mensajes se procesan localmente. El modelo ocupa espacio en este dispositivo y puedes borrarlo desde «Gestionar IA».</footer>
 </div>
-<div aria-labelledby="settingsTitle" aria-modal="true" class="modal" id="settingsModal" role="dialog"><div class="card"><div class="modal-kicker">MODOS, PRIVACIDAD Y ALMACENAMIENTO</div><h2 id="settingsTitle">Elige cómo usar Libre</h2><p>Modo local: el modelo corre en este dispositivo. Modo nube: los mensajes y el contexto reciente se envían a Cloudflare para generar respuestas.</p><div class="warning">Modo nube: uso gratuito con cuota compartida que puede agotarse. No envíes contraseñas ni datos sensibles. El límite reduce abusos, pero no garantiza disponibilidad.</div><div class="model-picker" role="group" aria-label="Elegir tamaño del modelo local">
+<div aria-labelledby="settingsTitle" aria-modal="true" class="modal" id="settingsModal" role="dialog"><div class="card"><div class="modal-kicker">MODOS, PRIVACIDAD Y ALMACENAMIENTO</div><h2 id="settingsTitle" tabindex="-1">Elige cómo usar Libre</h2><p>Modo local: el modelo corre en este dispositivo. Modo nube: los mensajes y el contexto reciente se envían a Cloudflare para generar respuestas.</p><div class="warning">Modo nube: uso gratuito con cuota compartida que puede agotarse. No envíes contraseñas ni datos sensibles. El límite reduce abusos, pero no garantiza disponibilidad.</div><div class="model-picker" role="group" aria-label="Elegir tamaño del modelo local">
 <button type="button" class="model-pick" id="pickAuto" aria-pressed="true">Auto<small>Según tu dispositivo</small></button>
 <button type="button" class="model-pick" id="pickLight" aria-pressed="false">Ligero<small>0.5B · ~290 MB</small></button>
 <button type="button" class="model-pick" id="pickBalanced" aria-pressed="false">Mejor<small>1.5B · ~870 MB</small></button>
@@ -1665,7 +1665,8 @@ dialog{margin:auto;max-height:calc(var(--app-height,100dvh) - 24px);overflow:aut
         applyModelUI();
         showRAM();
         refreshStorage();
-        $('closeSettings').focus()
+        modal.querySelector('.card').scrollTop = 0;
+        $('settingsTitle').focus({ preventScroll: true })
     }
 
     function hideSettings() {
